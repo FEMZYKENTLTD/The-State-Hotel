@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow:
 
-Sitemap: https://femzykentltd.github.io/The-State-Hotel/sitemap.xml
+Sitemap: https://the-state-hotel-proposal.vercel.app/sitemap.xml

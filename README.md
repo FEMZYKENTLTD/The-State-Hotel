@@ -131,11 +131,34 @@ launches the `@sparticuz/chromium` build and needs its bundled Amazon Linux
 
 ## Deployment
 
-GitHub Pages is the preferred target and is configured through
-`.github/workflows/deploy-pages.yml` (Actions build → `actions/upload-pages-artifact`
-→ `actions/deploy-pages`). Netlify or Vercel can consume the same `dist/` folder
-with no code changes; `base: "./"` keeps asset URLs portable across project
-subpaths.
+**Live URL: <https://the-state-hotel-proposal.vercel.app/>** (project
+`the-state-hotel-proposal`, Vercel Hobby, built from
+`arena/5cbb5d16-the-state-hotel`). The deployment runs `npm ci` then
+`npm run build` and publishes `dist/`; `vercel.json` adds an SPA rewrite so
+client-side routes (`/about`, `/stay`, `/dining`, `/visit`) resolve to
+`index.html` instead of 404. Every commit pushed to the session branch can be
+re-deployed from the Vercel dashboard or by re-running the deployment.
+
+GitHub Pages remains supported: `.github/workflows/deploy-pages.yml` builds on
+Actions and publishes via `actions/deploy-pages`, and `.github/workflows/ci.yml`
+runs lint, typecheck, tests and the production build on every push and pull
+request. In this environment the Pages workflow's *Deploy* job was denied by
+the repository integration's permissions (`Resource not accessible by
+integration`), so the artifact-producing *Build* job succeeded but nothing was
+published; the Pages site for the repository is therefore not live. Vercel was
+used because it accepts the same static `dist/` output with no code changes.
+
+`base: "./"` keeps asset URLs relative, so the identical build can be hosted
+under any project subpath (for example `https://<owner>.github.io/The-State-Hotel/`)
+without a rebuild.
+
+### Host-specific files
+
+`index.html` (canonical and `og:url`), `public/sitemap.xml` and
+`public/robots.txt` carry the live Vercel origin above. If the site is later
+moved to a client-owned domain, update those three files (and the `Sitemap:`
+line) to the new origin — no other code change is required, because runtime
+canonical tags and JSON-LD derive from `window.location.origin`.
 
 No domains are purchased and no accounts are created by this project.
 
