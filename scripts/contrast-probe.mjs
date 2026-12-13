@@ -1,3 +1,5 @@
+// Manual measurement helper (not part of CI): samples the hero scrim and
+// headline geometry in the dev server. Requires a running `npm run dev`.
 import { launchBrowser, newPage } from "./browser.mjs";
 const browser = await launchBrowser();
 const page = await newPage(browser, { width: 1440, height: 900 });
