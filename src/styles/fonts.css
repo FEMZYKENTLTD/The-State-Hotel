@@ -1,0 +1,8 @@
+/*
+ * Self-hosted variable fonts (no network requests, no API keys).
+ * Fraunces carries the display voice with its optical-size, SOFT and WONK
+ * axes; Manrope handles interface and supporting text.
+ */
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/fraunces/full-italic.css";
+@import "@fontsource-variable/manrope/index.css";

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow:
+
+Sitemap: https://femzykentltd.github.io/The-State-Hotel/sitemap.xml
