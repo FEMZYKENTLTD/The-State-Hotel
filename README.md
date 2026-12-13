@@ -13,6 +13,9 @@ official site at [statehotel.com](https://www.statehotel.com/).
 
 ---
 
+A one-page summary of the links, verified facts, quality evidence and
+limitations is in [HANDOVER.md](HANDOVER.md).
+
 ## Verified business information
 
 | Field | Value |
@@ -171,3 +174,10 @@ No domains are purchased and no accounts are created by this project.
 - Front-desk opening hours are not published on the listing, so only check-in
   and check-out times are shown.
 - Illustrative photography is not a substitute for the property's own gallery.
+  The eight images are AI-generated, photographic in style, and labelled
+  "illustrative" wherever they appear; none is a photograph of the building.
+- Hero legibility on the photograph is a judgement call: the generated hero
+  frame is bright across the left column, and the scrim was strengthened to
+  keep the headline readable. Contrast was measured for the scrim's worst
+  case remains comfortably above the WCAG AA threshold, but no visual review
+  was possible in this environment.
